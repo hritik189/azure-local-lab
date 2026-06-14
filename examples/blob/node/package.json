@@ -1,0 +1,13 @@
+{
+  "name": "azlab-blob-example",
+  "version": "1.0.0",
+  "description": "Blob upload/download against local Azurite",
+  "type": "module",
+  "main": "uploadDownload.js",
+  "scripts": {
+    "start": "node uploadDownload.js"
+  },
+  "dependencies": {
+    "@azure/storage-blob": "^12.17.0"
+  }
+}

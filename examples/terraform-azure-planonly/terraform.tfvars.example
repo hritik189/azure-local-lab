@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars and adjust before running `terraform plan`:
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# REMINDER: this config is PLAN-ONLY. Do not `terraform apply`.
+
+location             = "eastus"
+resource_group_name  = "rg-azlab-demo"
+
+# Must be globally unique, 3-24 lowercase alphanumeric chars.
+storage_account_name = "stazlabdemo0001"
+
+aks_cluster_name = "aks-azlab-demo"
+aks_dns_prefix   = "azlabdemo"
+
+# Leave kubernetes_version unset (null) to use the AKS default.
+# kubernetes_version = "1.29"
+
+aks_node_count = 1
+aks_vm_size    = "Standard_D2s_v3"

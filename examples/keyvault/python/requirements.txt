@@ -1,0 +1,4 @@
+# Only needed for REAL mode (KEYVAULT_URL set). The local stub runs without them,
+# but install them to exercise the genuine SecretClient against a real vault.
+azure-keyvault-secrets>=4.8,<5
+azure-identity>=1.16,<2

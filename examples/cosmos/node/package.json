@@ -1,0 +1,13 @@
+{
+  "name": "azlab-cosmos-example",
+  "version": "1.0.0",
+  "description": "Cosmos DB CRUD against a local emulator",
+  "type": "module",
+  "main": "cosmosCrud.js",
+  "scripts": {
+    "start": "node cosmosCrud.js"
+  },
+  "dependencies": {
+    "@azure/cosmos": "^4.1.1"
+  }
+}

@@ -1,53 +1,55 @@
-# To learn more about how to use Nix to configure your environment
-# see: https://developers.google.com/idx/guides/customize-idx-env
 { pkgs, ... }: {
-  # Which nixpkgs channel to use.
-  channel = "stable-24.11"; # or "unstable"
-  # Use https://search.nixos.org/packages to find packages
+  # Firebase Studio (Project IDX) environment. Reload via "Rebuild Environment" after edits.
+  channel = "stable-24.11";
+
   packages = [
-    # pkgs.go
-    # pkgs.python311
-    # pkgs.python311Packages.pip
-    # pkgs.nodejs_22
-    # pkgs.nodePackages.nodemon
+    pkgs.docker
+    pkgs.docker-compose
+    pkgs.azure-cli
+    # Terraform is unfree in nixpkgs. Use OpenTofu (FOSS, Apache-2.0) as the drop-in,
+    # plus a `terraform` shim so docs, examples, and hooks that call `terraform` still work.
+    pkgs.opentofu
+    (pkgs.writeShellScriptBin "terraform" ''exec ${pkgs.opentofu}/bin/tofu "$@"'')
+    pkgs.tflint
+    pkgs.kubectl
+    pkgs.kubernetes-helm
+    pkgs.k3d
+    pkgs.k9s
+    pkgs.argocd
+    pkgs.kubeconform
+    pkgs.git
+    pkgs.jq
+    pkgs.nodejs_20
+    pkgs.python3
+    pkgs.azure-functions-core-tools
   ];
-  # Sets environment variables in the workspace
-  env = {};
+
+  # Both vars hold the same floci/Azurite-compatible connection string.
+  env = {
+    CONN_STR = "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://localhost:4577/devstoreaccount1;QueueEndpoint=http://localhost:4577/devstoreaccount1;TableEndpoint=http://localhost:4577/devstoreaccount1;";
+    AZURE_STORAGE_CONNECTION_STRING = "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://localhost:4577/devstoreaccount1;QueueEndpoint=http://localhost:4577/devstoreaccount1;TableEndpoint=http://localhost:4577/devstoreaccount1;";
+  };
+
+  services.docker.enable = true;
+
   idx = {
-    # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
+    # Only extensions that exist on open-vsx.org. Azure account/AKS extensions are NOT on
+    # open-vsx and are intentionally omitted (documented in docs/00-setup.md).
     extensions = [
-      # "vscodevim.vim"
-      "google.gemini-cli-vscode-ide-companion"
+      "hashicorp.terraform"
+      "ms-kubernetes-tools.vscode-kubernetes-tools"
+      "redhat.vscode-yaml"
+      "ms-azuretools.vscode-docker"
     ];
-    # Enable previews
-    previews = {
-      enable = true;
-      previews = {
-        # web = {
-        #   # Example: run "npm run dev" with PORT set to IDX's defined port for previews,
-        #   # and show it in IDX's web preview panel
-        #   command = ["npm" "run" "dev"];
-        #   manager = "web";
-        #   env = {
-        #     # Environment variables to set for your server
-        #     PORT = "$PORT";
-        #   };
-        # };
-      };
-    };
-    # Workspace lifecycle hooks
+
+    previews = { enable = false; };
+
     workspace = {
-      # Runs when a workspace is first created
       onCreate = {
-        # Example: install JS dependencies from NPM
-        # npm-install = "npm install";
-        # Open editors for the following files by default, if they exist:
-        default.openFiles = [ ".idx/dev.nix" "README.md" ];
-      };
-      # Runs when the workspace is (re)started
-      onStart = {
-        # Example: start a background task to watch and re-build backend code
-        # watch-backend = "npm run watch-backend";
+        # Keep the default stack LIGHT: only pre-pull the emulator image.
+        # Do NOT auto-start k3d / prometheus / grafana.
+        pull-floci = "docker pull floci/floci-az:latest || true";
+        default.openFiles = [ "README.md" "docs/00-setup.md" ".idx/dev.nix" ];
       };
     };
   };

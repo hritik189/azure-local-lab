@@ -1,0 +1,6 @@
+apiVersion: v2
+name: azlab-app
+description: A minimal demo web app for the Azure local practice lab (Helm, Argo CD GitOps, and observability exercises).
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

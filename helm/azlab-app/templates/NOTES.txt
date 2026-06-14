@@ -1,0 +1,17 @@
+azlab-app has been deployed.
+
+1. Watch the rollout:
+   kubectl rollout status deployment/{{ include "azlab-app.fullname" . }} -n {{ .Release.Namespace }}
+
+2. Port-forward the service to your machine (service port {{ .Values.service.port }} -> container 8080):
+   kubectl port-forward svc/{{ include "azlab-app.fullname" . }} 8080:{{ .Values.service.port }} -n {{ .Release.Namespace }}
+
+3. In another terminal, curl it:
+   curl http://localhost:8080
+
+{{- if .Values.autoscaling.enabled }}
+
+Autoscaling is ENABLED (min {{ .Values.autoscaling.minReplicas }}, max {{ .Values.autoscaling.maxReplicas }}, target {{ .Values.autoscaling.targetCPUUtilizationPercentage }}% CPU).
+The Deployment omits the replicas field so the HPA owns the replica count. Inspect it with:
+   kubectl get hpa {{ include "azlab-app.fullname" . }} -n {{ .Release.Namespace }}
+{{- end }}

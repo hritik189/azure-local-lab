@@ -1,0 +1,18 @@
+# Local Azure practice lab core services.
+# Modern compose form (no top-level `version:` key).
+services:
+  floci-az:
+    image: floci/floci-az:latest
+    container_name: floci-az
+    restart: unless-stopped
+    ports:
+      - "4577:4577"   # Azure Storage HTTP: blob/queue/table
+      - "5672:5672"   # AMQP: Service Bus / Event Hubs
+      - "5673:5673"   # AMQP: Service Bus / Event Hubs
+
+  registry:
+    image: registry:2
+    container_name: lab-registry
+    restart: unless-stopped
+    ports:
+      - "5000:5000"   # Local container registry

@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars and adjust as needed:
+#   cp terraform.tfvars.example terraform.tfvars
+
+# Path to your kubeconfig (k3d writes the azlab context here by default).
+kube_config_path = "~/.kube/config"
+
+# Context for the k3d cluster named "azlab".
+kube_context = "k3d-azlab"
+
+# Namespace the lab resources are created in.
+namespace = "azlab-demo"
+
+# Pinned Helm chart version.
+nginx_chart_version = "18.1.0"
+
+# Host port for the local Docker nginx container.
+docker_nginx_host_port = 8088

@@ -1,0 +1,33 @@
+# Default values for azlab-app.
+
+replicaCount: 1
+
+image:
+  repository: nginxinc/nginx-unprivileged
+  tag: "stable"
+  pullPolicy: IfNotPresent
+
+# Additional labels applied to all resources.
+labels:
+  app.kubernetes.io/part-of: azure-local-lab
+  environment: lab
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+# Resource requests/limits. A CPU request is required for the HPA to target.
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
